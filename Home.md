@@ -1,5 +1,10 @@
 [Official documentation](https://github.com/microsoft/TestAdapterForGoogleTest/wiki/Development-Knowledge-Base)
 
+## Steps
+
+* msbuild ResolveTTs.proj
+* Tools\RemoveGtaProjects.ps1
+
 # How to build / register DIA component
 
 ```
@@ -14,13 +19,23 @@ Then, copy msdia140.dll in DiaResolver folders.
 # How to get googletest packages
 
 Download from NuGet:
-https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.dyn.rt-dyn
-https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn
-https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.static.rt-static
+- https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.dyn.rt-dyn
+- https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.static.rt-dyn
+- https://www.nuget.org/packages/Microsoft.googletest.v140.windesktop.msvcstl.static.rt-static
 
 Copy the nupkg under GoogleTestAdapter/Packages
 
-# Steps
+# Other issues
 
-* msbuild ResolveTTs.proj
-* Tools\RemoveGtaProjects.ps1
+## NuGet Credentials
+
+Remove / rename the NuGet.config file at the root of the project.
+
+## Missing DIA symbols
+
+- Re-import the COM component in the project
+- Replace the `Microsoft.Dia` namespace by `Dia2Lib`
+
+## Missing metadata file for Common.Dynamic.GTA
+
+Remove project reference to `Common.Dynamic.GTA.csproj` in `TestAdapter.Tests.csproj`
