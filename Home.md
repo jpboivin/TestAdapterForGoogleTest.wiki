@@ -5,6 +5,8 @@
 * msbuild ResolveTTs.proj
 * Tools\RemoveGtaProjects.ps1
 
+Extension will be under `out\binaries\GoogleTestAdapter\Debug\Packaging.TAfGT`
+
 # How to build / register DIA component
 
 ```
